@@ -4,7 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>Adhunik MES Intelligence + CRM</title>
+<script>
+/* Fast client-side gate for static hosting. auth.js validates the Supabase session after load. */
+try{if(!localStorage.getItem('crm_user'))window.location.replace('login.html');}catch(e){window.location.replace('login.html');}
+</script>
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="auth.js" defer></script>
 <style>
 :root{--bg:#080b12;--sf:#0f1420;--sf2:#161c2a;--sf3:#1d2436;--br:#252d42;--ac:#f5a623;--el:#00e5c0;--cv:#5b8def;--dg:#ff5a5a;--tx:#edf0f8;--t2:#7a86a8;--t3:#4a5470;--gn:#4caf6e;--pu:#9b72ff;--og:#ff8c42}
 *{margin:0;padding:0;box-sizing:border-box}
@@ -14,6 +20,11 @@ body{font-family:'Syne',sans-serif;background:var(--bg);color:var(--tx);min-heig
 .ln{font-weight:800;font-size:13px}.ls{font-size:8px;color:var(--t2);font-family:'IBM Plex Mono',monospace}
 .hss{margin-left:auto;display:flex;gap:14px}
 .hs{text-align:right}.hsv{font-size:14px;font-weight:800;color:var(--ac);font-family:'IBM Plex Mono',monospace}.hsl{font-size:7px;color:var(--t3);letter-spacing:.5px;text-transform:uppercase}
+.auth-panel{display:flex;align-items:center;gap:9px;margin-left:8px;border-left:1px solid var(--br);padding-left:12px}
+.auth-name{font-size:10px;font-weight:800;max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.auth-meta{font-size:7px;color:var(--t3);font-family:'IBM Plex Mono',monospace;text-transform:uppercase;margin-top:1px}
+.logout-btn{padding:7px 10px;background:rgba(255,90,90,.1);border:1px solid rgba(255,90,90,.24);border-radius:7px;color:var(--dg);cursor:pointer;font-size:9px;font-weight:800;font-family:'Syne',sans-serif;white-space:nowrap}
+.logout-btn:hover{background:var(--dg);color:#fff}
 .tabs{background:var(--sf);border-bottom:1px solid var(--br);padding:0 14px;display:flex;overflow-x:auto}
 .tab{padding:11px 12px;cursor:pointer;font-size:9px;font-weight:700;letter-spacing:.5px;color:var(--t2);border-bottom:2px solid transparent;white-space:nowrap;text-transform:uppercase;user-select:none;flex-shrink:0}
 .tab.active{color:var(--ac);border-bottom-color:var(--ac)}
@@ -165,7 +176,7 @@ select.fi{appearance:none;-webkit-appearance:none;cursor:pointer;background-imag
 #notif{position:fixed;bottom:18px;right:18px;background:var(--gn);color:#fff;padding:9px 16px;border-radius:8px;font-size:11px;font-weight:700;z-index:999;opacity:0;pointer-events:none;transition:opacity .4s}
 ::-webkit-scrollbar{width:3px;height:3px}::-webkit-scrollbar-thumb{background:var(--br);border-radius:2px}
 @media(max-width:880px){.crl{grid-template-columns:1fr}.crs{position:static}.p2g{grid-template-columns:1fr}}
-@media(max-width:600px){.hss{display:none}.ct{padding:10px 12px}.dir-row{grid-template-columns:26px 1fr 70px 45px}}
+@media(max-width:600px){.hss{display:none}.auth-panel{margin-left:auto;border-left:0;padding-left:0}.auth-name{max-width:120px}.ct{padding:10px 12px}.dir-row{grid-template-columns:26px 1fr 70px 45px}}
 </style>
 </head>
 <body>
@@ -178,6 +189,13 @@ select.fi{appearance:none;-webkit-appearance:none;cursor:pointer;background-imag
     <div class="hs"><div class="hsv" style="color:var(--el)">2,134</div><div class="hsl">Electrical</div></div>
     <div class="hs"><div class="hsv">&#8377;744Cr</div><div class="hsl">Elec Val</div></div>
     <div class="hs"><div class="hsv" id="h-leads">0</div><div class="hsl">CRM Leads</div></div>
+  </div>
+  <div class="auth-panel">
+    <div>
+      <div class="auth-name" id="auth-user-label">Authenticated</div>
+      <div class="auth-meta" id="auth-user-meta">SESSION ACTIVE</div>
+    </div>
+    <button class="logout-btn" id="logout-button" type="button">Logout</button>
   </div>
 </div>
 
