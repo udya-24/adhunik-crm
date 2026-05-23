@@ -1,16 +1,16 @@
 /* Adhunik MES CRM authentication.
    Replace the placeholders below with your Supabase Project URL and anon/public key.
    Never expose a Supabase service_role key in browser code. */
-const SUPABASE_URL = "YOUR_SUPABASE_URL";
-const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_KEY";
+const SUPABASE_URL = "https://daoyaioghsookefnrvpq.supabase.co";
+const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRhb3lhaW9naHNvb2tlZm5ydnBxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzk1MDAzMDMsImV4cCI6MjA5NTA3NjMwM30.cDq6JLidWiyg6tmvNlJWiAjrUAf6seLka9EoPIU5aL4";
 
 const AUTH_STORAGE_KEY = "crm_user";
 const AUTH_LOGIN_AT_KEY = "crm_login_at";
 const AUTH_REMEMBER_KEY = "crm_remember_email";
 
 const authConfigReady =
-  SUPABASE_URL !== "YOUR_SUPABASE_URL" &&
-  SUPABASE_ANON_KEY !== "YOUR_SUPABASE_ANON_KEY" &&
+  SUPABASE_URL !== "https://daoyaioghsookefnrvpq.supabase.co" &&
+  SUPABASE_ANON_KEY !== "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRhb3lhaW9naHNvb2tlZm5ydnBxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzk1MDAzMDMsImV4cCI6MjA5NTA3NjMwM30.cDq6JLidWiyg6tmvNlJWiAjrUAf6seLka9EoPIU5aL4" &&
   window.supabase;
 
 const sb = authConfigReady
