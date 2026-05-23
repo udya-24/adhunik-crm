@@ -7,7 +7,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="auth.css">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="auth.js" defer></script>
+  <script src="auth.js?v=2" defer></script>
 </head>
 <body class="auth-page">
   <div class="particle-field" aria-hidden="true">
@@ -87,6 +87,13 @@
           <span>Login activity</span>
           <strong id="login-activity">No active login yet</strong>
         </div>
+      </div>
+
+      <div class="debug-panel" aria-label="Authentication debug status">
+        <div><span>CDN Loaded</span><strong id="debug-cdn">Checking</strong></div>
+        <div><span>Supabase Client</span><strong id="debug-client">Loading</strong></div>
+        <div><span>Session Status</span><strong id="debug-session">Checking</strong></div>
+        <div><span>Current User</span><strong id="debug-user">None</strong></div>
       </div>
 
       <p class="security-note">Use only the Supabase anon/public key in this static app. Never place the service_role key in frontend code.</p>
