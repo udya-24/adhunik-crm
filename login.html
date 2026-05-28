@@ -1,103 +1,385 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Login | Adhunik MES CRM</title>
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="auth.css">
+
+  <meta charset="UTF-8" />
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  />
+
+  <title>
+    Login | Adhunik MES CRM
+  </title>
+
+  <!-- Fonts -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Styles -->
+  <link
+    rel="stylesheet"
+    href="auth.css?v=6"
+  />
+
+  <!-- Supabase CDN -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="auth.js?v=2" defer></script>
+
+  <!-- CRM Config -->
+  <script src="js/config.js?v=5"></script>
+
+  <!-- Authentication -->
+  <script src="auth.js?v=5" defer></script>
+
 </head>
+
 <body class="auth-page">
-  <div class="particle-field" aria-hidden="true">
-    <span></span><span></span><span></span><span></span><span></span>
-    <span></span><span></span><span></span><span></span><span></span>
+
+  <!-- ========================================================= -->
+  <!-- PARTICLE BACKGROUND -->
+  <!-- ========================================================= -->
+
+  <div
+    class="particle-field"
+    aria-hidden="true"
+  >
+
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+
   </div>
 
+  <!-- ========================================================= -->
+  <!-- LOGIN SHELL -->
+  <!-- ========================================================= -->
+
   <main class="login-shell">
-    <section class="brand-panel" aria-label="Adhunik Switchgears CRM access">
-      <div class="brand-mark">AS</div>
-      <p class="eyebrow">Secure CRM Access</p>
-      <h1>Adhunik Switchgears</h1>
-      <p class="brand-copy">MES Intelligence + Sales CRM authentication for field teams, managers, and readonly viewers.</p>
+
+    <!-- ========================================================= -->
+    <!-- LEFT BRAND PANEL -->
+    <!-- ========================================================= -->
+
+    <section
+      class="brand-panel"
+      aria-label="Adhunik Switchgears CRM Access"
+    >
+
+      <div class="brand-mark">
+        AS
+      </div>
+
+      <p class="eyebrow">
+        Enterprise CRM Access
+      </p>
+
+      <h1>
+        Adhunik Switchgears
+      </h1>
+
+      <p class="brand-copy">
+        MES intelligence, tender allocation,
+        quotation workflows, and field sales
+        tracking in one role-based SaaS workspace.
+      </p>
 
       <div class="signal-grid">
+
         <div>
           <strong>5,501</strong>
           <span>Contracts tracked</span>
         </div>
+
         <div>
           <strong>2,134</strong>
           <span>Electrical scopes</span>
         </div>
+
         <div>
           <strong>Live</strong>
           <span>Supabase Auth</span>
         </div>
+
       </div>
+
     </section>
 
-    <section class="login-card" aria-label="Login form">
+    <!-- ========================================================= -->
+    <!-- LOGIN CARD -->
+    <!-- ========================================================= -->
+
+    <section
+      class="login-card"
+      aria-label="CRM Login Form"
+    >
+
       <div class="card-topline"></div>
+
+      <!-- ========================================================= -->
+      <!-- HEADER -->
+      <!-- ========================================================= -->
+
       <div class="login-head">
+
         <div>
-          <p class="eyebrow">Identity Check</p>
-          <h2>Sign in to CRM</h2>
+
+          <p class="eyebrow">
+            Identity Check
+          </p>
+
+          <h2>
+            Sign in to CRM
+          </h2>
+
         </div>
-        <div class="secure-pill">TLS Ready</div>
+
+        <div class="secure-pill">
+          TLS Ready
+        </div>
+
       </div>
 
-      <div id="auth-alert" class="auth-alert" role="alert" aria-live="polite"></div>
+      <!-- ========================================================= -->
+      <!-- ALERT -->
+      <!-- ========================================================= -->
 
-      <form id="login-form" novalidate>
+      <div
+        id="auth-alert"
+        class="auth-alert"
+        role="alert"
+        aria-live="polite"
+      ></div>
+
+      <!-- ========================================================= -->
+      <!-- LOGIN FORM -->
+      <!-- ========================================================= -->
+
+      <form
+        id="login-form"
+        novalidate
+      >
+
+        <!-- EMAIL -->
+
         <label class="field">
-          <span>Email address</span>
-          <input id="login-email" type="email" autocomplete="email" placeholder="name@adhunik.com" required>
+
+          <span>
+            Email address
+          </span>
+
+          <input
+            id="login-email"
+            type="email"
+            autocomplete="email"
+            placeholder="name@adhunik.com"
+            required
+          />
+
         </label>
 
+        <!-- PASSWORD -->
+
         <label class="field">
-          <span>Password</span>
+
+          <span>
+            Password
+          </span>
+
           <div class="password-wrap">
-            <input id="login-password" type="password" autocomplete="current-password" placeholder="Enter password" required>
-            <button type="button" id="toggle-password" class="icon-btn" aria-label="Show password">Show</button>
+
+            <input
+              id="login-password"
+              type="password"
+              autocomplete="current-password"
+              placeholder="Enter password"
+              required
+            />
+
+            <button
+              type="button"
+              id="toggle-password"
+              class="icon-btn"
+              aria-label="Show Password"
+            >
+              Show
+            </button>
+
           </div>
+
         </label>
+
+        <!-- REMEMBER -->
 
         <div class="form-row">
+
           <label class="remember">
-            <input id="remember-me" type="checkbox">
-            <span>Remember me</span>
+
+            <input
+              id="remember-me"
+              type="checkbox"
+            />
+
+            <span>
+              Remember me
+            </span>
+
           </label>
-          <button type="button" id="forgot-password" class="link-btn">Forgot password?</button>
+
+          <button
+            type="button"
+            id="forgot-password"
+            class="link-btn"
+          >
+            Forgot password?
+          </button>
+
         </div>
 
-        <button id="login-button" class="login-button" type="submit">
-          <span class="button-label">Authenticate</span>
-          <span class="button-spinner" aria-hidden="true"></span>
+        <!-- LOGIN BUTTON -->
+
+        <button
+          id="login-button"
+          class="login-button"
+          type="submit"
+        >
+
+          <span class="button-label">
+            Authenticate
+          </span>
+
+          <span
+            class="button-spinner"
+            aria-hidden="true"
+          ></span>
+
         </button>
+
       </form>
 
+      <!-- ========================================================= -->
+      <!-- DEVICE INFO -->
+      <!-- ========================================================= -->
+
       <div class="device-card">
+
         <div>
-          <span>Device</span>
-          <strong id="device-info">Detecting browser</strong>
+
+          <span>
+            Device
+          </span>
+
+          <strong id="device-info">
+            Detecting browser
+          </strong>
+
         </div>
+
         <div>
-          <span>Login activity</span>
-          <strong id="login-activity">No active login yet</strong>
+
+          <span>
+            Login activity
+          </span>
+
+          <strong id="login-activity">
+            No active login yet
+          </strong>
+
         </div>
+
       </div>
 
-      <div class="debug-panel" aria-label="Authentication debug status">
-        <div><span>CDN Loaded</span><strong id="debug-cdn">Checking</strong></div>
-        <div><span>Supabase Client</span><strong id="debug-client">Loading</strong></div>
-        <div><span>Session Status</span><strong id="debug-session">Checking</strong></div>
-        <div><span>Current User</span><strong id="debug-user">None</strong></div>
+      <!-- ========================================================= -->
+      <!-- DEBUG PANEL -->
+      <!-- ========================================================= -->
+
+      <div
+        class="debug-panel"
+        aria-label="Authentication Debug Status"
+      >
+
+        <div>
+          <span>CDN Loaded</span>
+          <strong id="debug-cdn">
+            Checking
+          </strong>
+        </div>
+
+        <div>
+          <span>Supabase Client</span>
+          <strong id="debug-client">
+            Loading
+          </strong>
+        </div>
+
+        <div>
+          <span>Session Status</span>
+          <strong id="debug-session">
+            Checking
+          </strong>
+        </div>
+
+        <div>
+          <span>Current User</span>
+          <strong id="debug-user">
+            None
+          </strong>
+        </div>
+
       </div>
 
-      <p class="security-note">Use only the Supabase anon/public key in this static app. Never place the service_role key in frontend code.</p>
+      <!-- ========================================================= -->
+      <!-- SECURITY NOTE -->
+      <!-- ========================================================= -->
+
+      <p class="security-note">
+
+        Use only the Supabase anon/public key
+        in this static app.
+
+        Never expose the service_role key
+        in frontend code.
+
+      </p>
+
     </section>
+
   </main>
+
+  <!-- ========================================================= -->
+  <!-- DEBUG CHECK -->
+  <!-- ========================================================= -->
+
+  <script>
+
+    console.log(
+      "%c[LOGIN PAGE LOADED]",
+      "color: #2563eb; font-size: 16px;"
+    );
+
+    console.log(
+      "Supabase Available:",
+      typeof window.supabase !== "undefined"
+    );
+
+    console.log(
+      "CRM Config:",
+      window.ADHUNIK_CRM_CONFIG
+    );
+
+  </script>
+
 </body>
+
 </html>

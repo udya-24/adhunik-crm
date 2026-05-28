@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Viewer | Adhunik MES Intelligence CRM</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/platform.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../js/config.js"></script>
+  <script src="../js/searchableSelects.js?v=1" defer></script>
+  <script type="module" src="../user/user.js?v=7"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="side">
+      <div class="brand"><div class="mark">AS</div><div><strong>Viewer</strong><span>Readonly CRM access</span></div></div>
+      <nav class="nav">
+        <button class="active" data-view="leads">Lead Databank</button>
+        <button data-view="followups">Follow-ups</button>
+        <button data-view="quotations">Quotations</button>
+        <button data-view="documents">Documents</button>
+      </nav>
+    </aside>
+    <main class="main">
+      <header class="topbar">
+        <div><h1>Readonly Intelligence Dashboard</h1><p>View MES tender databank, contractor intelligence, quotation status, and follow-up movement.</p></div>
+        <div class="profile-pill"><div><strong id="profile-name">Loading</strong><span id="profile-role">Checking access</span></div><button class="logout" id="logout-btn">Logout</button></div>
+      </header>
+      <section class="grid view" id="view-leads">
+        <div class="card third"><h2>Visible Leads</h2><div class="metric" id="metric-assigned">0</div></div>
+        <div class="card third"><h2>Hot</h2><div class="metric" id="metric-hot">0</div></div>
+        <div class="card third"><h2>Overdue</h2><div class="metric" id="metric-overdue">0</div></div>
+        <div class="card"><div class="toolbar"><input class="input" id="lead-search" placeholder="Search contractor, tender, phone, email"><select id="stage-filter"><option value="">All Stages</option></select><select id="contact-filter"><option value="">All Leads</option><option value="has_any_phone">Has Any Contact Number</option><option value="has_email">Has Email</option><option value="phone_email">Has Contact Number + Email</option><option value="missing_phone_email">Missing Contact Number + Email</option></select><button class="btn secondary" id="refresh-btn">Refresh</button><button class="btn secondary" id="load-more-btn">Load More</button></div><div class="quick-filter-bar" id="user-contact-chips"><button class="quick-chip active" data-contact-filter="">All</button><button class="quick-chip" data-contact-filter="has_any_phone">With Phone</button><button class="quick-chip" data-contact-filter="has_email">With Email</button><button class="quick-chip" data-contact-filter="phone_email">Phone + Email</button><button class="quick-chip" data-contact-filter="missing_phone_email">Missing Contact</button></div><div class="table-wrap"><table><thead><tr><th>Priority</th><th>Contractor</th><th>Tender</th><th>Value</th><th>Primary Contact</th><th>Secondary Contact</th><th>Email</th><th>Address</th><th>Stage</th><th>Next Action</th><th>Actions</th></tr></thead><tbody id="lead-body"></tbody></table></div></div>
+      </section>
+      <section class="grid view hidden" id="view-followups"><div class="card"><h2>Follow-ups</h2><div id="followup-body" class="muted">Readonly follow-up monitoring.</div></div></section>
+      <section class="grid view hidden" id="view-quotations"><div class="card"><h2>Quotations</h2><div class="muted">Readonly quotation tracking.</div></div></section>
+      <section class="grid view hidden" id="view-documents"><div class="card"><h2>Documents</h2><div class="muted">Readonly technical and sales documents.</div></div></section>
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin | Adhunik MES Intelligence CRM</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/platform.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/searchableSelects.js?v=1" defer></script>
+  <script type="module" src="admin/admin.js?v=8"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="side">
+      <div class="brand"><div class="mark">AS</div><div><strong>Adhunik CRM</strong><span>MES + Electrical Intelligence</span></div></div>
+      <nav class="nav">
+        <button class="active" data-view="overview">Overview</button>
+        <button data-view="upload">Excel Import</button>
+        <button data-view="leads">Lead Allocation</button>
+        <button data-view="insights">Data Insights</button>
+        <button data-view="users">Users & Roles</button>
+        <button data-view="analytics">Analytics</button>
+      </nav>
+    </aside>
+    <main class="main">
+      <header class="topbar">
+        <div><h1>Super Admin Console</h1><p>Upload MES tender files, score contractors, allocate leads, and monitor team performance.</p></div>
+        <div class="profile-pill"><div><strong id="profile-name">Loading</strong><span id="profile-role">Checking access</span></div><button class="logout" id="logout-btn">Logout</button></div>
+      </header>
+
+      <section class="grid view" id="view-overview">
+        <div class="card third"><h2>Total Leads</h2><div class="metric" id="metric-leads">0</div><p class="muted">Supabase-backed records</p></div>
+        <div class="card third"><h2>Hot Leads</h2><div class="metric" id="metric-hot">0</div><p class="muted">High electrical probability</p></div>
+        <div class="card third"><h2>Pending Follow-ups</h2><div class="metric" id="metric-followups">0</div><p class="muted">Open reminders</p></div>
+        <div class="card half"><h2>Quotation Approvals</h2><div id="quotation-approvals" class="muted">No pending approvals loaded.</div></div>
+        <div class="card half"><h2>Upload History</h2><div id="upload-history" class="muted">No upload history yet.</div></div>
+      </section>
+
+      <section class="grid view hidden" id="view-upload">
+        <div class="card">
+          <h2>Daily MES Tender Excel Import</h2>
+          <div class="dropzone" id="dropzone">
+            <p><strong>Drop Excel/CSV here</strong></p>
+            <p class="muted">Supports .xlsx, .xls and .csv with MES tender award columns.</p>
+            <input class="input" id="file-input" type="file" accept=".xlsx,.xls,.csv">
+          </div>
+          <div class="toolbar">
+            <button class="btn" id="preview-btn">Preview File</button>
+            <button class="btn teal" id="import-btn" disabled>Import Ready Leads</button>
+            <button class="btn secondary" id="rollback-btn" disabled>Rollback Last Upload</button>
+          </div>
+          <div class="status" id="upload-status">Waiting for file.</div>
+          <div class="table-wrap hidden" id="preview-wrap"><table><thead><tr><th>Status</th><th>Tender</th><th>Bidder</th><th>Value</th><th>Category</th><th>Score</th><th>Issues</th></tr></thead><tbody id="preview-body"></tbody></table></div>
+        </div>
+      </section>
+
+      <section class="grid view hidden" id="view-leads">
+        <div class="card">
+          <div class="toolbar allocation-toolbar">
+            <label class="checkline"><input type="checkbox" id="select-all-leads"> Select page</label>
+            <span class="status" id="selected-leads-count">0 selected</span>
+            <select id="assign-user-select"><option value="">Sales Executive</option></select>
+            <button class="btn" id="assign-selected-btn">Assign Selected</button>
+            <button class="btn secondary" id="unassign-selected-btn">Unassign Selected</button>
+            <button class="btn danger" id="unassign-all-btn">Unassign All Leads</button>
+            <button class="btn secondary" id="export-contacts-btn">Export Contact List</button>
+            <button class="btn teal" id="auto-assign-btn">AI Auto Assign Unassigned</button>
+            <button class="btn secondary" id="refresh-leads-btn">Refresh</button>
+            <button class="btn secondary" id="load-more-leads-btn">Load More</button>
+          </div>
+          <div class="toolbar allocation-filters">
+            <select id="assignment-filter"><option value="">Assigned + Unassigned</option><option value="assigned">Assigned</option><option value="unassigned">Unassigned</option></select>
+            <select id="lead-user-filter"><option value="">All Users</option></select>
+            <select id="territory-filter"><option value="">All Territories</option></select>
+            <select id="contact-filter"><option value="">All Leads</option><option value="has_any_phone">Has Any Contact Number</option><option value="has_phone_1">Has Contact Number 1</option><option value="has_phone_2">Has Contact Number 2</option><option value="has_phone_3">Has Contact Number 3</option><option value="no_phone">No Contact Number</option><option value="has_email">Has Email</option><option value="no_email">No Email</option><option value="phone_email">Has Contact Number + Email</option><option value="missing_phone_email">Missing Contact Number + Email</option><option value="unassigned_phone">Unassigned Leads with Phone</option><option value="unassigned_email">Unassigned Leads with Email</option><option value="hot_phone">Hot Leads with Phone</option><option value="electrical_phone">Electrical Leads with Phone</option><option value="missing_contact">Missing Contact Details</option></select>
+          </div>
+          <div class="quick-filter-bar" id="admin-contact-chips"><button class="quick-chip active" data-contact-filter="">All</button><button class="quick-chip" data-contact-filter="has_any_phone">With Phone</button><button class="quick-chip" data-contact-filter="has_email">With Email</button><button class="quick-chip" data-contact-filter="phone_email">Phone + Email</button><button class="quick-chip" data-contact-filter="missing_phone_email">Missing Contact</button></div>
+          <div class="table-wrap"><table><thead><tr><th>Select</th><th>Priority</th><th>Contractor</th><th>Tender</th><th>Value</th><th>Zone</th><th>Primary Contact</th><th>Secondary Contact</th><th>Email</th><th>Address</th><th>Owner</th><th>Assignment</th><th>Stage</th></tr></thead><tbody id="lead-body"></tbody></table></div>
+        </div>
+        <div class="card">
+          <h2>Assignment History</h2>
+          <div id="assignment-history" class="history-list muted">No assignment history yet.</div>
+        </div>
+      </section>
+
+      <section class="grid view hidden" id="view-users">
+        <div class="card half">
+          <h2>Create CRM Profile</h2>
+          <p class="muted">Auth user invitation needs a secure Edge Function/service role. This creates the CRM profile after the Auth user exists.</p>
+          <div class="toolbar"><input class="input" id="user-email" placeholder="user@company.com"><select id="user-role"><option value="sales_executive">Sales Executive</option><option value="sales_manager">Sales Manager</option><option value="technical_team">Technical Team</option><option value="viewer">Viewer</option><option value="super_admin">Super Admin</option></select></div>
+          <input class="input" id="user-name" placeholder="Full name">
+          <div style="height:8px"></div>
+          <input class="input" id="user-auth-id" placeholder="Supabase Auth User ID">
+          <div style="height:8px"></div>
+          <input class="input" id="user-territory" placeholder="Territory / specialization">
+          <div style="height:8px"></div>
+          <input class="input" id="user-product-specialization" placeholder="Product specialization">
+          <div style="height:10px"></div>
+          <button class="btn" id="save-user-btn">Save Profile</button>
+        </div>
+        <div class="card half"><h2>Team</h2><div class="table-wrap"><table><thead><tr><th>User</th><th>Role</th><th>Territory</th><th>Status</th></tr></thead><tbody id="user-body"></tbody></table></div></div>
+      </section>
+
+      <section class="grid view hidden" id="view-insights">
+        <div class="card">
+          <div id="data-insights-root"></div>
+        </div>
+      </section>
+
+      <section class="grid view hidden" id="view-analytics">
+        <div class="card"><h2>Enterprise Analytics</h2><div id="analytics-body" class="muted">Conversion, city-wise sales, quotation success and revenue forecasting are wired to Supabase tables for Phase 2 charts.</div></div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
